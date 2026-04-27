@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign Up - MindSpace</title>
+    <!-- Load Phosphor Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <link rel="stylesheet" href="assets/css/style.css">
+    <style>
+        body {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            background-color: var(--bg-main);
+            padding: var(--spacing-lg);
+        }
+        .auth-card {
+            width: 100%;
+            max-width: 450px;
+            background-color: var(--bg-surface);
+            padding: var(--spacing-xxl) var(--spacing-xl);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-lg);
+            text-align: center;
+        }
+        .auth-logo {
+            font-size: 2rem;
+            color: var(--primary);
+            margin-bottom: var(--spacing-sm);
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+            font-weight: 700;
+        }
+        .form-group {
+            margin-bottom: var(--spacing-md);
+            text-align: left;
+        }
+        .form-label {
+            display: block;
+            margin-bottom: var(--spacing-xs);
+            font-weight: 500;
+            color: var(--text-main);
+            font-size: 0.875rem;
+        }
+        .form-input {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            font-family: inherit;
+            font-size: 1rem;
+            transition: border-color var(--transition-fast);
+        }
+        .form-input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px var(--primary-light);
+        }
+        .auth-btn {
+            width: 100%;
+            margin-top: var(--spacing-md);
+        }
+        .auth-links {
+            margin-top: var(--spacing-lg);
+            font-size: 0.875rem;
+            color: var(--text-muted);
+        }
+        .name-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: var(--spacing-md);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="auth-card">
+        <a href="index.html" class="auth-logo">
+            <i class="ph-fill ph-plant"></i>
+            MindSpace
+        </a>
+        <h2 style="font-size: 1.5rem; margin-bottom: 0.5rem;">Create an Account</h2>
+        <p style="margin-bottom: 2rem;">Join MindSpace to access mental health resources.</p>
+
+        <form action="dashboard.html" method="GET">
+            <div class="form-group" style="margin-bottom: 1.5rem;">
+                <label class="form-label">I am registering as a...</label>
+                <div class="flex gap-sm">
+                    <label style="flex: 1; border: 1px solid var(--border); padding: 0.75rem; border-radius: var(--radius-md); text-align: center; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 0.5rem; font-weight: 500;">
+                        <input type="radio" name="role" value="student" checked style="accent-color: var(--primary);"> Student
+                    </label>
+                    <label style="flex: 1; border: 1px solid var(--border); padding: 0.75rem; border-radius: var(--radius-md); text-align: center; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 0.5rem; font-weight: 500;">
+                        <input type="radio" name="role" value="admin" style="accent-color: var(--primary);"> Administrator
+                    </label>
+                </div>
+            </div>
+
+            <div class="name-grid">
+                <div class="form-group">
+                    <label for="firstName" class="form-label">First Name</label>
+                    <input type="text" id="firstName" class="form-input" placeholder="Alex" required>
+                </div>
+                <div class="form-group">
+                    <label for="lastName" class="form-label">Last Name</label>
+                    <input type="text" id="lastName" class="form-input" placeholder="Smith" required>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="email" class="form-label">Email Address</label>
+                <input type="email" id="email" class="form-input" placeholder="name@university.edu" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="password" class="form-label">Password</label>
+                <input type="password" id="password" class="form-input" placeholder="Create a strong password" required>
+            </div>
+
+            <div class="form-group" style="font-size: 0.875rem; color: var(--text-muted);">
+                <label class="flex items-start gap-sm" style="cursor: pointer; text-align: left;">
+                    <input type="checkbox" required style="margin-top: 0.25rem;"> 
+                    <span>I agree to the <a href="#">Terms of Service</a> and <a href="#">Privacy Policy</a>.</span>
+                </label>
+            </div>
+
+            <button type="submit" class="btn btn-primary auth-btn">Create Account</button>
+        </form>
+
+        <div class="auth-links">
+            Already have an account? <a href="login.html">Log in</a>
+        </div>
+    </div>
+
+</body>
+</html>

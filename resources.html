@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resource Library - MindSpace</title>
+    <!-- Load Phosphor Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <link rel="stylesheet" href="assets/css/style.css">
+    <style>
+        .page-header {
+            background-color: var(--primary-light);
+            padding: var(--spacing-xxl) 0;
+            text-align: center;
+        }
+        .filters {
+            display: flex;
+            gap: var(--spacing-sm);
+            justify-content: center;
+            margin: var(--spacing-lg) 0;
+            flex-wrap: wrap;
+        }
+        .filter-btn {
+            background: none;
+            border: 1px solid var(--border);
+            padding: 0.5rem 1.5rem;
+            border-radius: var(--radius-full);
+            cursor: pointer;
+            font-weight: 500;
+            transition: all var(--transition-fast);
+        }
+        .filter-btn:hover, .filter-btn.active {
+            background-color: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+        
+        .resources-grid {
+            display: grid;
+            gap: var(--spacing-lg);
+            grid-template-columns: 1fr;
+        }
+        @media (min-width: 768px) {
+            .resources-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        @media (min-width: 1024px) {
+            .resources-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        .resource-card {
+            background-color: var(--bg-surface);
+            border-radius: var(--radius-lg);
+            border: 1px solid var(--border);
+            overflow: hidden;
+            transition: all var(--transition-fast);
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+        .resource-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-lg);
+            border-color: var(--primary);
+        }
+        .resource-img-placeholder {
+            height: 160px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: var(--bg-main);
+            font-size: 3rem;
+            border-bottom: 1px solid var(--border);
+        }
+        .resource-content {
+            padding: var(--spacing-md);
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+        .resource-tag {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+        .text-primary { color: var(--primary); }
+        .text-green { color: #0E7960; }
+        .text-purple { color: #7C3AED; }
+        .text-orange { color: #EA580C; }
+
+        .resource-title {
+            margin: 0 0 0.5rem 0;
+            font-size: 1.25rem;
+        }
+        .resource-desc {
+            font-size: 0.875rem;
+            color: var(--text-muted);
+            margin-bottom: 1rem;
+            flex: 1;
+        }
+        .resource-link {
+            font-weight: 600;
+            font-size: 0.875rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.25rem;
+            margin-top: auto;
+        }
+        
+        .loading-state {
+            text-align: center;
+            padding: 3rem;
+            color: var(--text-muted);
+        }
+        
+        .search-container {
+            max-width: 600px;
+            margin: -1.5rem auto 2rem auto;
+            position: relative;
+            z-index: 10;
+            background: var(--bg-surface);
+            border-radius: var(--radius-full);
+            box-shadow: var(--shadow-md);
+            display: flex;
+            align-items: center;
+            padding: 0.5rem 1.5rem;
+            border: 1px solid var(--border);
+        }
+        .search-input {
+            border: none;
+            outline: none;
+            width: 100%;
+            padding: 0.5rem;
+            font-size: 1rem;
+            background: transparent;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container nav-container">
+            <a href="index.html" class="logo">
+                <i class="ph-fill ph-plant"></i>
+                MindSpace
+            </a>
+            
+            <div class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="resources.html" class="active">Resources</a>
+                <a href="booking.html">Counseling</a>
+                <a href="forum.html">Community</a>
+                <a href="login.html" class="btn btn-outline" style="padding: 0.5rem 1rem;">Log In</a>
+                <a href="register.html" class="btn btn-primary" style="padding: 0.5rem 1rem;">Sign Up</a>
+            </div>
+
+            <div class="mobile-menu-btn">
+                <i class="ph ph-list"></i>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Header -->
+    <header class="page-header">
+        <div class="container">
+            <h1>Resource Library</h1>
+            <p style="max-width: 600px; margin: 0 auto;">Curated articles, guided meditations, and tools designed to help you navigate academic life and improve your mental wellbeing.</p>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="search-container">
+            <i class="ph ph-magnifying-glass" style="color: var(--text-muted); font-size: 1.25rem;"></i>
+            <input type="text" id="searchInput" class="search-input" placeholder="Search for topics, articles, or exercises...">
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <main class="container mb-xxl">
+        
+        <div class="filters" id="filterContainer">
+            <button class="filter-btn active" data-filter="all">All Resources</button>
+            <button class="filter-btn" data-filter="article">Articles</button>
+            <button class="filter-btn" data-filter="meditation">Meditation</button>
+            <button class="filter-btn" data-filter="video">Videos</button>
+        </div>
+
+        <div id="resourcesGrid" class="resources-grid">
+            <div class="loading-state" style="grid-column: 1 / -1;">
+                <i class="ph ph-spinner ph-spin" style="font-size: 2rem; color: var(--primary);"></i>
+                <p class="mt-sm">Loading resources...</p>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <div class="logo" style="color: white; margin-bottom: 1rem;">
+                        <i class="ph-fill ph-plant"></i> MindSpace
+                    </div>
+                    <p style="color: #94A3B8; font-size: 0.9rem;">Empowering students to thrive through accessible mental health support and community connection.</p>
+                </div>
+                <div>
+                    <h4 style="color: white; margin-bottom: 1rem;">Platform</h4>
+                    <ul class="flex flex-col gap-sm">
+                        <li><a href="resources.html">Resources</a></li>
+                        <li><a href="booking.html">Counseling</a></li>
+                        <li><a href="forum.html">Forums</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 style="color: white; margin-bottom: 1rem;">Company</h4>
+                    <ul class="flex flex-col gap-sm">
+                        <li><a href="#">About Us</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Terms of Service</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 style="color: white; margin-bottom: 1rem;">Emergency</h4>
+                    <p style="color: #94A3B8; font-size: 0.9rem;">If you are in a crisis, please call your local emergency services or a crisis hotline immediately.</p>
+                    <p style="color: #F87171; font-weight: bold; margin-top: 0.5rem;">National Hotline: 988</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                &copy; 2026 MindSpace. All rights reserved.
+            </div>
+        </div>
+    </footer>
+
+    <script src="assets/js/main.js"></script>
+    <script src="assets/js/resources.js"></script>
+</body>
+</html>

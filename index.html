@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MindSpace - Student Mental Health Support</title>
+    <meta name="description" content="A supportive digital platform providing mental health resources, counseling sessions, and peer forums for students.">
+    <!-- Load Phosphor Icons for UI elements -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container nav-container">
+            <a href="index.html" class="logo">
+                <i class="ph-fill ph-plant"></i>
+                MindSpace
+            </a>
+            
+            <div class="nav-links">
+                <a href="index.html" class="active">Home</a>
+                <a href="resources.html">Resources</a>
+                <a href="booking.html">Counseling</a>
+                <a href="forum.html">Community</a>
+                <a href="login.html" class="btn btn-outline" style="padding: 0.5rem 1rem;">Log In</a>
+                <a href="register.html" class="btn btn-primary" style="padding: 0.5rem 1rem;">Sign Up</a>
+            </div>
+
+            <div class="mobile-menu-btn">
+                <i class="ph ph-list"></i>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="hero">
+        <div class="container relative">
+            <div class="hero-content">
+                <h1>Your Safe Space for Mental Wellbeing.</h1>
+                <p>Navigating student life can be overwhelming. Access professional counseling, helpful resources, and a supportive peer community—all in one place.</p>
+                <div class="flex gap-md">
+                    <a href="register.html" class="btn btn-primary">Get Started</a>
+                    <a href="booking.html" class="btn btn-secondary">Book a Session</a>
+                </div>
+            </div>
+            
+            <!-- Abstract shapes for calm visual interest -->
+            <div class="hero-shapes">
+                <!-- Using an SVG for a calming illustration placeholder -->
+                <svg width="400" height="400" viewBox="0 0 400 400" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="200" cy="200" r="150" fill="#E1EDFA"/>
+                    <circle cx="250" cy="150" r="100" fill="#E2FAF4" fill-opacity="0.8"/>
+                    <path d="M100 250 Q 200 100 300 250" stroke="#B4A7D6" stroke-width="20" stroke-linecap="round" fill="none"/>
+                </svg>
+            </div>
+        </div>
+    </header>
+
+    <!-- Features Section -->
+    <section class="section">
+        <div class="container">
+            <div class="section-title">
+                <h2>How We Support You</h2>
+                <p>Everything you need to maintain and improve your mental health during your academic journey.</p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-lg">
+                <!-- Feature 1 -->
+                <div class="card">
+                    <div class="card-icon icon-blue">
+                        <i class="ph ph-books"></i>
+                    </div>
+                    <h3>Curated Resources</h3>
+                    <p>Access a library of articles, meditation guides, and self-help tools designed specifically for student challenges.</p>
+                    <a href="dashboard.html" class="btn btn-outline mt-md" style="padding: 0.5rem 1rem; border: none; padding-left: 0;">Explore Library <i class="ph ph-arrow-right"></i></a>
+                </div>
+
+                <!-- Feature 2 -->
+                <div class="card">
+                    <div class="card-icon icon-green">
+                        <i class="ph ph-calendar-plus"></i>
+                    </div>
+                    <h3>Professional Counseling</h3>
+                    <p>Easily book confidential online or in-person sessions with certified campus counselors and therapists.</p>
+                    <a href="booking.html" class="btn btn-outline mt-md" style="padding: 0.5rem 1rem; border: none; padding-left: 0;">Schedule Now <i class="ph ph-arrow-right"></i></a>
+                </div>
+
+                <!-- Feature 3 -->
+                <div class="card">
+                    <div class="card-icon icon-purple">
+                        <i class="ph ph-users"></i>
+                    </div>
+                    <h3>Peer Support Forums</h3>
+                    <p>Connect with other students in safe, moderated discussion boards to share experiences and advice.</p>
+                    <a href="forum.html" class="btn btn-outline mt-md" style="padding: 0.5rem 1rem; border: none; padding-left: 0;">Join the Conversation <i class="ph ph-arrow-right"></i></a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="section" style="background-color: var(--primary-light);">
+        <div class="container text-center">
+            <h2>You don't have to face it alone.</h2>
+            <p style="max-width: 600px; margin: 0 auto 2rem auto;">Join hundreds of students who are prioritizing their mental health with MindSpace.</p>
+            <a href="register.html" class="btn btn-primary" style="font-size: 1.125rem; padding: 1rem 2rem;">Create Your Free Account</a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <div class="logo" style="color: white; margin-bottom: 1rem;">
+                        <i class="ph-fill ph-plant"></i> MindSpace
+                    </div>
+                    <p style="color: #94A3B8; font-size: 0.9rem;">Empowering students to thrive through accessible mental health support and community connection.</p>
+                </div>
+                <div>
+                    <h4 style="color: white; margin-bottom: 1rem;">Platform</h4>
+                    <ul class="flex flex-col gap-sm">
+                        <li><a href="resources.html">Resources</a></li>
+                        <li><a href="booking.html">Counseling</a></li>
+                        <li><a href="forum.html">Forums</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 style="color: white; margin-bottom: 1rem;">Company</h4>
+                    <ul class="flex flex-col gap-sm">
+                        <li><a href="#">About Us</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Terms of Service</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 style="color: white; margin-bottom: 1rem;">Emergency</h4>
+                    <p style="color: #94A3B8; font-size: 0.9rem;">If you are in a crisis, please call your local emergency services or a crisis hotline immediately.</p>
+                    <p style="color: #F87171; font-weight: bold; margin-top: 0.5rem;">National Hotline: 988</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                &copy; 2026 MindSpace. All rights reserved.
+            </div>
+        </div>
+    </footer>
+
+    <script src="assets/js/main.js"></script>
+</body>
+</html>

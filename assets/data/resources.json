@@ -1,0 +1,56 @@
+[
+    {
+        "id": 1,
+        "title": "10-Minute Stress Relief",
+        "type": "meditation",
+        "typeLabel": "Meditation",
+        "description": "A quick guided audio session to center yourself before exams.",
+        "icon": "ph-headphones",
+        "colorClass": "text-primary"
+    },
+    {
+        "id": 2,
+        "title": "Managing Academic Burnout",
+        "type": "article",
+        "typeLabel": "Article",
+        "description": "Learn the signs of burnout and 5 practical ways to recover.",
+        "icon": "ph-article",
+        "colorClass": "text-green"
+    },
+    {
+        "id": 3,
+        "title": "Sleep Hygiene for Students",
+        "type": "article",
+        "typeLabel": "Article",
+        "description": "How to establish a healthy sleep routine for better academic performance.",
+        "icon": "ph-bed",
+        "colorClass": "text-purple"
+    },
+    {
+        "id": 4,
+        "title": "Overcoming Imposter Syndrome",
+        "type": "video",
+        "typeLabel": "Video",
+        "description": "A 15-minute talk on recognizing and combating imposter syndrome in college.",
+        "icon": "ph-video-camera",
+        "colorClass": "text-orange"
+    },
+    {
+        "id": 5,
+        "title": "Breathing Exercises for Anxiety",
+        "type": "meditation",
+        "typeLabel": "Exercise",
+        "description": "Simple 4-7-8 breathing techniques to quickly reduce anxiety.",
+        "icon": "ph-wind",
+        "colorClass": "text-primary"
+    },
+    {
+        "id": 6,
+        "title": "Finding Your Study-Life Balance",
+        "type": "article",
+        "typeLabel": "Article",
+        "description": "Tips on maintaining social life and hobbies while keeping up with coursework.",
+        "icon": "ph-scales",
+        "colorClass": "text-green"
+    }
+]

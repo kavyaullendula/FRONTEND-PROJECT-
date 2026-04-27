@@ -1,0 +1,13 @@
+{
+  "name": "mental-health-platform",
+  "version": "1.0.0",
+  "description": "Mental Health Support Platform for Students",
+  "scripts": {
+    "dev": "lite-server"
+  },
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "lite-server": "^2.6.1"
+  }
+}

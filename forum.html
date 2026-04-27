@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Community Forums - MindSpace</title>
+    <!-- Load Phosphor Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <link rel="stylesheet" href="assets/css/style.css">
+    <style>
+        .forum-header {
+            background-color: var(--primary-light);
+            padding: var(--spacing-xl) 0;
+            margin-bottom: var(--spacing-xl);
+            border-bottom: 1px solid var(--border);
+        }
+        .forum-layout {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: var(--spacing-xl);
+        }
+        @media (min-width: 992px) {
+            .forum-layout {
+                grid-template-columns: 1fr 300px;
+            }
+        }
+        .thread-card {
+            padding: var(--spacing-md);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            margin-bottom: var(--spacing-md);
+            background-color: var(--bg-surface);
+            transition: box-shadow var(--transition-fast);
+        }
+        .thread-card:hover {
+            box-shadow: var(--shadow-sm);
+            border-color: var(--accent);
+        }
+        .thread-title {
+            font-size: 1.1rem;
+            color: var(--primary);
+            margin-bottom: 0.25rem;
+            font-weight: 600;
+        }
+        .thread-meta {
+            font-size: 0.875rem;
+            color: var(--text-muted);
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-sm);
+        }
+        .tag {
+            display: inline-block;
+            padding: 0.15rem 0.5rem;
+            border-radius: var(--radius-sm);
+            font-size: 0.75rem;
+            font-weight: 600;
+            background-color: var(--bg-main);
+            color: var(--text-main);
+        }
+        .tag-anxiety { background-color: #FEE2E2; color: #DC2626; }
+        .tag-study { background-color: #FEF3C7; color: #D97706; }
+        .tag-social { background-color: #E0E7FF; color: #4338CA; }
+        
+        .stat {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+        .sidebar-box {
+            background-color: var(--bg-surface);
+            border-radius: var(--radius-md);
+            border: 1px solid var(--border);
+            padding: var(--spacing-md);
+            margin-bottom: var(--spacing-md);
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="container nav-container">
+            <a href="index.html" class="logo">
+                <i class="ph-fill ph-plant"></i>
+                MindSpace
+            </a>
+            <div class="nav-links">
+                <a href="dashboard.html">Dashboard</a>
+                <a href="booking.html">Counseling</a>
+                <a href="forum.html" class="active">Community</a>
+            </div>
+            <div class="flex items-center gap-sm">
+                <a href="login.html" class="btn btn-outline" style="padding: 0.4rem 0.8rem; font-size: 0.9rem;">Log In</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="forum-header">
+        <div class="container flex justify-between items-center">
+            <div>
+                <h1 style="margin-bottom: 0.5rem;">Peer Support Forums</h1>
+                <p style="margin-bottom: 0;">A safe, anonymous space to share experiences and support each other.</p>
+            </div>
+            <button class="btn btn-primary"><i class="ph ph-plus" style="margin-right: 0.5rem;"></i> New Topic</button>
+        </div>
+    </div>
+
+    <main class="container forum-layout mb-xl">
+        <!-- Main Forum List -->
+        <div>
+            <div class="flex justify-between items-center mb-md">
+                <h2 style="font-size: 1.25rem;">Recent Discussions</h2>
+                <select style="padding: 0.5rem; border-radius: var(--radius-sm); border: 1px solid var(--border);">
+                    <option>Latest</option>
+                    <option>Top</option>
+                    <option>Unanswered</option>
+                </select>
+            </div>
+
+            <!-- Thread 1 -->
+            <div class="thread-card">
+                <div class="flex justify-between items-start">
+                    <div>
+                        <a href="#" class="thread-title">How do you manage test anxiety? I freeze during finals.</a>
+                        <div class="thread-meta mt-sm">
+                            <span class="tag tag-anxiety">Anxiety</span>
+                            <span>Posted by Anonymous</span>
+                            <span>• 2 hours ago</span>
+                        </div>
+                    </div>
+                    <div class="flex flex-col items-end" style="color: var(--text-muted); font-size: 0.875rem;">
+                        <span class="stat"><i class="ph-fill ph-chat-circle"></i> 14</span>
+                        <span class="stat mt-xs"><i class="ph-fill ph-eye"></i> 102</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Thread 2 -->
+            <div class="thread-card">
+                <div class="flex justify-between items-start">
+                    <div>
+                        <a href="#" class="thread-title">Tips for balancing a part-time job and 15 credit hours?</a>
+                        <div class="thread-meta mt-sm">
+                            <span class="tag tag-study">Study Habits</span>
+                            <span>Posted by StudentWorker99</span>
+                            <span>• 5 hours ago</span>
+                        </div>
+                    </div>
+                    <div class="flex flex-col items-end" style="color: var(--text-muted); font-size: 0.875rem;">
+                        <span class="stat"><i class="ph-fill ph-chat-circle"></i> 8</span>
+                        <span class="stat mt-xs"><i class="ph-fill ph-eye"></i> 65</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Thread 3 -->
+            <div class="thread-card">
+                <div class="flex justify-between items-start">
+                    <div>
+                        <a href="#" class="thread-title">Feeling homesick and having trouble making friends in dorms</a>
+                        <div class="thread-meta mt-sm">
+                            <span class="tag tag-social">Social Life</span>
+                            <span>Posted by FirstYear_Alex</span>
+                            <span>• 1 day ago</span>
+                        </div>
+                    </div>
+                    <div class="flex flex-col items-end" style="color: var(--text-muted); font-size: 0.875rem;">
+                        <span class="stat"><i class="ph-fill ph-chat-circle"></i> 22</span>
+                        <span class="stat mt-xs"><i class="ph-fill ph-eye"></i> 156</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="text-center mt-md">
+                <button class="btn btn-outline">Load More Discussions</button>
+            </div>
+        </div>
+
+        <!-- Sidebar -->
+        <aside>
+            <div class="sidebar-box">
+                <h3 style="font-size: 1.1rem; margin-bottom: 1rem; border-bottom: 1px solid var(--border); padding-bottom: 0.5rem;">Categories</h3>
+                <ul class="flex flex-col gap-sm">
+                    <li><a href="#" class="flex justify-between"><span class="flex items-center gap-sm"><i class="ph-fill ph-warning-circle" style="color: #DC2626;"></i> Anxiety & Stress</span> <span style="color: var(--text-muted); font-size: 0.875rem;">124</span></a></li>
+                    <li><a href="#" class="flex justify-between"><span class="flex items-center gap-sm"><i class="ph-fill ph-moon-stars" style="color: #4338CA;"></i> Sleep Issues</span> <span style="color: var(--text-muted); font-size: 0.875rem;">86</span></a></li>
+                    <li><a href="#" class="flex justify-between"><span class="flex items-center gap-sm"><i class="ph-fill ph-users" style="color: #059669;"></i> Relationships</span> <span style="color: var(--text-muted); font-size: 0.875rem;">210</span></a></li>
+                    <li><a href="#" class="flex justify-between"><span class="flex items-center gap-sm"><i class="ph-fill ph-books" style="color: #D97706;"></i> Academic Pressure</span> <span style="color: var(--text-muted); font-size: 0.875rem;">156</span></a></li>
+                </ul>
+            </div>
+
+            <div class="sidebar-box" style="background-color: #FEF2F2; border-color: #FCA5A5;">
+                <h3 style="font-size: 1.1rem; margin-bottom: 0.5rem; color: #B91C1C;">Need Immediate Help?</h3>
+                <p style="font-size: 0.875rem; color: #991B1B; margin-bottom: 1rem;">If you're in a crisis, the forum is not the best place for immediate assistance.</p>
+                <a href="#" class="btn" style="background-color: #DC2626; color: white; width: 100%;"><i class="ph ph-phone" style="margin-right: 0.5rem;"></i> Crisis Resources</a>
+            </div>
+        </aside>
+    </main>
+
+    <script src="assets/js/main.js"></script>
+</body>
+</html>

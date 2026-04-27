@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book a Session - MindSpace</title>
+    <!-- Load Phosphor Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <link rel="stylesheet" href="assets/css/style.css">
+    <style>
+        .booking-container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: var(--spacing-xl) 0;
+        }
+        .step-indicator {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: var(--spacing-xl);
+            position: relative;
+        }
+        .step-indicator::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background-color: var(--border);
+            z-index: 1;
+            transform: translateY(-50%);
+        }
+        .step {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: var(--bg-surface);
+            border: 2px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: var(--text-muted);
+            position: relative;
+            z-index: 2;
+        }
+        .step.active {
+            border-color: var(--primary);
+            background-color: var(--primary);
+            color: white;
+        }
+        .counselor-card {
+            display: flex;
+            gap: var(--spacing-md);
+            padding: var(--spacing-md);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            cursor: pointer;
+            transition: all var(--transition-fast);
+        }
+        .counselor-card:hover, .counselor-card.selected {
+            border-color: var(--primary);
+            background-color: var(--primary-light);
+        }
+        .counselor-img {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            object-fit: cover;
+            background-color: #ddd;
+        }
+        .date-grid, .time-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+            gap: var(--spacing-sm);
+        }
+        .date-btn, .time-btn {
+            padding: var(--spacing-sm);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-sm);
+            text-align: center;
+            cursor: pointer;
+            background: var(--bg-surface);
+            transition: all var(--transition-fast);
+        }
+        .date-btn:hover, .time-btn:hover, .date-btn.selected, .time-btn.selected {
+            border-color: var(--primary);
+            background-color: var(--primary);
+            color: white;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Simplified Navbar -->
+    <nav class="navbar">
+        <div class="container nav-container">
+            <a href="index.html" class="logo">
+                <i class="ph-fill ph-plant"></i>
+                MindSpace
+            </a>
+            <div class="nav-links">
+                <a href="dashboard.html">Dashboard</a>
+                <a href="booking.html" class="active">Counseling</a>
+                <a href="forum.html">Community</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container booking-container">
+        <h1 class="text-center mb-md">Book a Counseling Session</h1>
+        <p class="text-center mb-xl">Take the next step in your mental health journey. Our certified campus counselors are here to help.</p>
+
+        <div class="card">
+            <!-- Step Indicator -->
+            <div class="step-indicator">
+                <div class="step active">1</div>
+                <div class="step">2</div>
+                <div class="step">3</div>
+            </div>
+
+            <h2 style="font-size: 1.25rem; margin-bottom: 1.5rem;">Step 1: Choose a Counselor</h2>
+
+            <div class="grid md:grid-cols-2 gap-md mb-lg">
+                <!-- Counselor 1 -->
+                <div class="counselor-card selected">
+                    <img src="https://i.pravatar.cc/150?img=47" alt="Dr. Sarah Jenkins" class="counselor-img">
+                    <div>
+                        <h3 style="font-size: 1.1rem; margin-bottom: 0.25rem;">Dr. Sarah Jenkins</h3>
+                        <p style="font-size: 0.875rem; margin-bottom: 0.5rem; color: var(--primary);">Clinical Psychologist</p>
+                        <p style="font-size: 0.875rem; margin-bottom: 0;">Specializes in anxiety, academic stress, and perfectionism.</p>
+                    </div>
+                </div>
+
+                <!-- Counselor 2 -->
+                <div class="counselor-card">
+                    <img src="https://i.pravatar.cc/150?img=11" alt="Mark Davis, LCSW" class="counselor-img">
+                    <div>
+                        <h3 style="font-size: 1.1rem; margin-bottom: 0.25rem;">Mark Davis, LCSW</h3>
+                        <p style="font-size: 0.875rem; margin-bottom: 0.5rem; color: var(--primary);">Licensed Social Worker</p>
+                        <p style="font-size: 0.875rem; margin-bottom: 0;">Focuses on relationship issues, depression, and transition to college.</p>
+                    </div>
+                </div>
+            </div>
+
+            <h2 style="font-size: 1.25rem; margin-bottom: 1rem; margin-top: 2rem;">Step 2: Select Date & Time</h2>
+            
+            <div style="margin-bottom: 1.5rem;">
+                <h3 style="font-size: 1rem; margin-bottom: 0.5rem; font-weight: 500;">Available Dates (October)</h3>
+                <div class="date-grid">
+                    <div class="date-btn">
+                        <div style="font-weight: bold; font-size: 1.2rem;">15</div>
+                        <div style="font-size: 0.75rem; text-transform: uppercase;">Tue</div>
+                    </div>
+                    <div class="date-btn selected">
+                        <div style="font-weight: bold; font-size: 1.2rem;">16</div>
+                        <div style="font-size: 0.75rem; text-transform: uppercase;">Wed</div>
+                    </div>
+                    <div class="date-btn">
+                        <div style="font-weight: bold; font-size: 1.2rem;">17</div>
+                        <div style="font-size: 0.75rem; text-transform: uppercase;">Thu</div>
+                    </div>
+                    <div class="date-btn">
+                        <div style="font-weight: bold; font-size: 1.2rem;">20</div>
+                        <div style="font-size: 0.75rem; text-transform: uppercase;">Sun</div>
+                    </div>
+                </div>
+            </div>
+
+            <div style="margin-bottom: 2rem;">
+                <h3 style="font-size: 1rem; margin-bottom: 0.5rem; font-weight: 500;">Available Times</h3>
+                <div class="time-grid">
+                    <div class="time-btn">9:00 AM</div>
+                    <div class="time-btn">10:30 AM</div>
+                    <div class="time-btn selected">2:00 PM</div>
+                    <div class="time-btn">4:15 PM</div>
+                </div>
+            </div>
+
+            <div class="flex justify-between items-center" style="border-top: 1px solid var(--border); padding-top: 1.5rem;">
+                <a href="dashboard.html" class="btn btn-outline">Cancel</a>
+                <a href="dashboard.html" class="btn btn-primary" onclick="alert('Booking confirmed! Redirecting to dashboard.');">Confirm Booking</a>
+            </div>
+        </div>
+    </main>
+
+    <script src="assets/js/main.js"></script>
+</body>
+</html>
